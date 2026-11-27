@@ -1,0 +1,50 @@
+.pantheon { --focus: var(--gold); position: relative; background: var(--tyrian-deep); color: var(--ivory); }
+.pantheon-pin { padding-block: var(--section-space); overflow: hidden; background: radial-gradient(90% 80% at 62% 42%, color-mix(in srgb, var(--wash) 82%, transparent), transparent 70%), var(--tyrian-deep); transition: background-color var(--slow) ease; }
+.pantheon.is-pinned .pantheon-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-block: 4.2rem 0; }
+.pantheon-viewport { width: 100%; }
+.pantheon:not(.is-pinned) .pantheon-viewport { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--bronze) transparent; overscroll-behavior-x: contain; }
+.pantheon.is-pinned .pantheon-viewport { overflow: clip; }
+.pantheon.is-pinned .pantheon-track { padding-block: clamp(3rem, 7vh, 5rem) 0.5rem; }
+.pantheon-track { display: flex; align-items: center; width: max-content; padding-inline: var(--gutter); gap: clamp(2rem, 6vw, 7rem); }
+.pantheon:not(.is-pinned) .pantheon-track { display: block; width: auto; padding: 0; }
+.pantheon-list { display: flex; align-items: flex-start; gap: clamp(2rem, 7vw, 8rem); }
+
+.pantheon-intro { width: min(34rem, 38vw); flex: none; }
+.pantheon-intro .display { font-size: clamp(3rem, min(6.4vw, 11vh), 6.8rem); }
+.pantheon-intro p { margin-top: 1.5rem; max-width: 26rem; }
+.pantheon-intro .pantheon-hint { font-family: var(--font-editorial); font-style: italic; font-size: var(--text-lg); color: var(--gold); line-height: 1.3; }
+.pantheon:not(.is-pinned) .pantheon-intro { width: auto; padding-inline: var(--gutter); }
+.pantheon:not(.is-pinned) .pantheon-list { width: max-content; margin-top: 2rem; padding: 2.6rem var(--gutter) 2rem; gap: 1.6rem; }
+
+.god { position: relative; flex: none; width: min(30rem, 49vh); scroll-snap-align: start; }
+.pantheon:not(.is-pinned) .god { width: min(23rem, 78vw); }
+.god-greek { position: absolute; left: 50%; top: -0.74em; translate: -50% 0; font-family: var(--font-inscription); font-size: clamp(2.4rem, 7.6vh, 4.8rem); letter-spacing: 0.06em; line-height: 1; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--gold) 80%, transparent); pointer-events: none; z-index: 2; }
+.pantheon:not(.is-pinned) .god-greek { font-size: min(2.7rem, 9.4vw); }
+
+.god-art { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; perspective: 900px; text-align: left; }
+.god-frame { position: relative; display: block; padding: 4.5% 4.5% 4.5%; border-radius: var(--arch); background: linear-gradient(150deg, #e7c179, var(--bronze) 38%, #4d3320 62%, var(--gold)); box-shadow: var(--shadow-art); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform var(--medium) var(--ease); aspect-ratio: 4 / 5; }
+.god-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--arch); background: var(--obsidian); transition: transform var(--slow) var(--ease), filter var(--slow) var(--ease); }
+.god-light { position: absolute; inset: 4.5%; border-radius: var(--arch); background: radial-gradient(60% 45% at var(--lx, 50%) 22%, rgba(255, 222, 160, 0.5), transparent 70%); mix-blend-mode: soft-light; opacity: 0; transition: opacity var(--medium) ease; }
+.god-inscription { position: absolute; inset: auto 4.5% 4.5%; padding: 4.5rem 1.5rem 1.5rem; background: linear-gradient(transparent, rgba(20, 14, 20, 0.95) 46%); font-family: var(--font-editorial); font-style: italic; font-size: clamp(1.05rem, 2.5vh, 1.4rem); line-height: 1.3; color: #f4d79a; opacity: 0; transform: translateY(14px); transition: opacity var(--medium) var(--ease), transform var(--medium) var(--ease); pointer-events: none; }
+.god-art:focus-visible .god-inscription, .god-art.is-picked .god-inscription { opacity: 1; transform: none; }
+.god-art:focus-visible .god-light, .god-art.is-picked .god-light { opacity: 1; }
+
+@media (hover: hover) {
+  .god-art:hover .god-inscription { opacity: 1; transform: none; }
+  .god-art:hover .god-light { opacity: 1; }
+  /* each figure answers in its own way */
+  .god-athena .god-art:hover img { transform: scale(1.07) translateX(-2%); }
+  .god-zeus .god-art:hover img { animation: strike 0.9s var(--ease); }
+  .god-odysseus .god-art:hover img { animation: sway 3.6s ease-in-out infinite; }
+  .god-poseidon .god-art:hover img { animation: swell 3s ease-in-out infinite; }
+  .god-hermes .god-art:hover img { transform: scale(1.09) translate(3%, -2%); transition-duration: 0.45s; }
+  .god-circe .god-art:hover img { transform: scale(1.06); filter: hue-rotate(-24deg) saturate(1.18); }
+}
+@keyframes strike { 0% { filter: brightness(1); } 9% { filter: brightness(1.75); } 18% { filter: brightness(1.05); } 28% { filter: brightness(1.45); } 100% { filter: brightness(1.08); } }
+@keyframes sway { 0%, 100% { transform: scale(1.07) rotate(0); } 30% { transform: scale(1.07) rotate(1.3deg); } 70% { transform: scale(1.07) rotate(-1.3deg); } }
+@keyframes swell { 0%, 100% { transform: scale(1.08) translateY(0); } 50% { transform: scale(1.08) translateY(-2.4%); } }
+
+.god-plaque { margin-top: 1.1rem; text-align: center; }
+.god-plaque h3 { font-family: var(--font-inscription); font-weight: 400; font-size: clamp(1.7rem, 4vh, 2.4rem); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
+.god-epithet { font-family: var(--font-editorial); font-style: italic; font-size: var(--text-md); color: var(--marble); }
+.god-virtues { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.4rem; margin-top: 0.5rem; font-size: var(--text-sm); font-weight: 600; color: var(--gold); }

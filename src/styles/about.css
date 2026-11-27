@@ -1,0 +1,36 @@
+.about { position: relative; padding-block: var(--section-space); background: var(--limestone); color: var(--ink); overflow: clip; }
+.about-grid { display: grid; gap: clamp(3rem, 7vw, 7rem); }
+.about-art { position: relative; justify-self: center; width: min(100%, 31rem); }
+.about-text { max-width: var(--measure); }
+.about-text .display { font-size: clamp(2.8rem, 4.9vw, 5.4rem); }
+.about-subtitle { margin-top: 0.8rem; color: var(--terracotta-deep); font-weight: 600; }
+.about-lead { margin-top: 2.4rem; font-family: var(--font-editorial); font-size: var(--text-xl); font-weight: 500; line-height: 1.17; color: var(--midnight); }
+.about-body { margin-top: 1.4rem; color: var(--ink-soft); }
+.about-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 2.8rem; padding-top: 1.6rem; border-top: 1px solid var(--marble); }
+.about-facts dt { font-family: var(--font-editorial); font-style: italic; font-size: var(--text-lg); color: var(--terracotta-deep); }
+.about-facts dd { margin-top: 0.25rem; font-size: var(--text-sm); }
+
+.readings { position: relative; z-index: 1; }
+/* The photo sets the frame's shape. No fixed ratio, no object-fit, no rounded arch: nothing can crop it. */
+.readings-frame { position: relative; border-radius: 3px; box-shadow: var(--shadow-art); background: var(--midnight); outline: 1px solid var(--gold); outline-offset: 10px; }
+.readings-frame img { display: block; width: 100%; height: auto; user-select: none; }
+.readings-frame .readings-engraved { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--split)); }
+.readings-divider { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: var(--gold); pointer-events: none; }
+.readings figcaption { display: flex; align-items: center; gap: 1rem; margin-top: 1.4rem; font-family: var(--font-editorial); font-size: var(--text-lg); color: var(--midnight); }
+.readings input { flex: 1; min-width: 0; height: 2.75rem; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; cursor: ew-resize; touch-action: pan-y; }
+.readings input::-webkit-slider-runnable-track { height: 2px; background: var(--bronze); }
+.readings input::-moz-range-track { height: 2px; background: var(--bronze); }
+.readings input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.5rem; height: 1.5rem; margin-top: calc(1px - 0.75rem); border: 2px solid var(--gold); border-radius: 50%; background: var(--midnight); }
+.readings input::-moz-range-thumb { width: 1.2rem; height: 1.2rem; border: 2px solid var(--gold); border-radius: 50%; background: var(--midnight); }
+
+.about-column { position: absolute; z-index: 0; right: -17%; bottom: 8%; width: 32%; height: auto; rotate: 9deg; filter: drop-shadow(0 24px 24px rgba(40, 30, 20, 0.35)); pointer-events: none; }
+
+@media (min-width: 960px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
+  .about-art { position: sticky; top: 7rem; align-self: start; width: min(100%, 31rem, 54vh); margin-bottom: 2rem; }
+  .about-text { padding-top: 1rem; }
+}
+@media (max-width: 639px) {
+  .about-art { width: calc(100% - 24px); }
+  .about-column { display: none; } /* no room beside the photo: it would run under the slider labels */
+}

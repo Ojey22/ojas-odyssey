@@ -1,0 +1,131 @@
+.hero { --focus: var(--gold); position: relative; height: 250vh; background: var(--limestone); }
+.hero.is-still { height: auto; }
+.hero-pin { --horizon: 63%; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 36rem; overflow: hidden; background: var(--limestone); }
+.hero.is-still .hero-pin { position: relative; }
+.hero-stage { position: absolute; inset: 0; overflow: hidden; background: var(--midnight); color: var(--ivory); isolation: isolate; }
+
+.layer { position: absolute; pointer-events: none; }
+.layer-pointer, .layer-enter { width: 100%; height: 100%; }
+.layer img { width: 100%; max-width: none; }
+
+.l-sky { inset: -2% -3% calc(100% - var(--horizon) - 2%); }
+.l-sky img { height: 100%; object-fit: cover; object-position: 20% 100%; }
+.hero-dusk { position: absolute; inset: 0 0 calc(100% - var(--horizon)); background: linear-gradient(#150f2b, #6a3150 62%, #c9624a); mix-blend-mode: multiply; pointer-events: none; }
+.l-far { left: -5%; right: -5%; bottom: calc(100% - var(--horizon) - 1%); transform-origin: 50% 100%; }
+.l-far img { height: auto; max-height: 56vh; object-fit: cover; object-position: 50% 100%; opacity: 0.94; }
+.l-isles { left: -2%; right: -2%; bottom: calc(100% - var(--horizon) - 0.3%); transform-origin: 40% 100%; }
+.l-isles img { height: auto; min-height: 6vh; max-height: 12vh; object-fit: cover; object-position: 50% 100%; }
+:is(.l-far, .l-isles) :is(.layer-pointer, .layer-enter) { height: auto; }
+.l-temple { left: 38%; width: min(21vw, 30vh); bottom: calc(100% - var(--horizon) - 1.4%); transform-origin: 50% 100%; }
+.l-temple img { height: auto; }
+.l-sea { left: 0; right: 0; top: var(--horizon); bottom: -1%; }
+.sea { position: relative; width: 100%; height: 100%; }
+.sea img, .sea canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.sea img { object-fit: cover; object-position: 20% 0; }
+.sea canvas { opacity: 0; transition: opacity var(--slow) ease; }
+.sea canvas.is-ready { opacity: 1; }
+/* --ship is its width; 0.588 x width is its height, so the last term puts the waterline just below the horizon */
+.l-ship { --ship: min(11vw, 17vh); right: 36%; width: var(--ship); top: calc(var(--horizon) + 3.5vh - var(--ship) * 0.588); }
+
+.hero-masthead { position: absolute; left: var(--gutter); right: var(--gutter); top: 12%; pointer-events: none; }
+.hero-name { font-family: var(--font-inscription); font-weight: 400; font-size: min(13.4vw, 20.5vh); line-height: 0.9; letter-spacing: 0.012em; text-transform: uppercase; color: var(--ivory); text-shadow: 0 2px 40px rgba(6, 22, 34, 0.35); }
+.hero-name-line { display: block; overflow: clip; padding-bottom: 0.04em; margin-bottom: -0.04em; white-space: nowrap; }
+.hero-letter { display: inline-block; }
+
+.l-head { right: 3vw; bottom: -9%; height: 69%; aspect-ratio: 4 / 5; transform-origin: 50% 80%; }
+.l-head img { height: 100%; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(5, 20, 30, 0.4)); }
+.l-foam { right: calc(3vw - 9vh); bottom: -4%; width: 74vh; }
+.l-foam img { height: auto; opacity: 0.82; }
+.l-drum { right: 4vw; top: 15%; width: min(7.5vw, 12vh); }
+.l-drum img { height: auto; rotate: 18deg; }
+.l-wreath { right: calc(3vw + 49vh); top: 71%; width: min(7.4vw, 12vh); }
+.l-wreath img { height: auto; rotate: -24deg; }
+.l-cloud-left { left: -24vw; top: 36%; width: 46vw; opacity: 0.72; }
+.l-cloud-right { right: -30vw; top: 4%; width: 48vw; opacity: 0.55; }
+.l-cloud-right img { scale: -1 1; }
+.l-cloud-left img, .l-cloud-right img { height: auto; }
+
+.hero-scrim { position: absolute; inset: 40% 30% 0 0; background: radial-gradient(120% 90% at 0% 100%, rgba(7, 24, 36, 0.86), rgba(7, 24, 36, 0.48) 45%, rgba(7, 24, 36, 0) 72%); pointer-events: none; }
+.hero-copy { position: absolute; left: var(--gutter); bottom: max(6%, 2.4rem); width: min(34rem, calc(100% - 2 * var(--gutter))); }
+.hero-headline { font-family: var(--font-editorial); font-size: clamp(1.7rem, min(2.8vw, 4.4vh), 3rem); font-weight: 500; line-height: 1.06; text-wrap: balance; text-shadow: 0 1px 18px rgba(5, 20, 30, 0.7); }
+.hero-intro { margin-top: 0.9rem; max-width: 29rem; font-size: var(--text-sm); line-height: 1.6; text-shadow: 0 1px 12px rgba(5, 20, 30, 0.9); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
+
+.hero-cue { position: absolute; left: 50%; bottom: 1.2rem; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: var(--text-xs); letter-spacing: 0.18em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(5, 20, 30, 0.9); }
+.hero-cue i { display: block; width: 1px; height: 2.6rem; background: linear-gradient(var(--ivory), transparent); transform-origin: top; animation: cue 2.4s var(--ease) infinite paused; }
+
+.hero-wall { position: absolute; left: var(--gutter); top: 50%; translate: 0 -50%; width: min(44%, 38rem); color: var(--midnight); }
+.hero-wall-title { font-family: var(--font-inscription); font-size: clamp(2.8rem, 6.4vw, 6.6rem); line-height: 0.98; text-transform: uppercase; }
+.hero-wall-text { margin-top: 1.4rem; max-width: 22ch; font-family: var(--font-editorial); font-style: italic; font-size: var(--text-xl); line-height: 1.12; color: var(--terracotta-deep); }
+
+html[data-hero-framed] .nav.is-over-hero .nav-bar { background: var(--midnight); }
+html[data-hero-framed] .nav.is-over-hero .nav-mark { opacity: 1; pointer-events: auto; }
+
+/* ambient movement: only while the hero is on screen */
+[data-live] .hero-cue i { animation-play-state: running; }
+.drift-slow, .drift, .breathe, .float, .lap { animation-play-state: paused; }
+.drift-slow { animation: drift 38s ease-in-out infinite alternate paused; }
+.drift { animation: drift 24s ease-in-out infinite alternate paused; }
+.drift-late { animation-delay: -12s; }
+.breathe { animation: breathe 9s ease-in-out infinite alternate paused; }
+.float { animation: float 8s ease-in-out infinite alternate paused; }
+.float-late { animation-delay: -4s; animation-duration: 10s; }
+.lap { animation: lap 5s ease-in-out infinite alternate paused; }
+[data-live] :is(.drift-slow, .drift, .breathe, .float, .lap) { animation-play-state: running; }
+
+@keyframes drift { from { transform: translate3d(-1.6%, 0, 0); } to { transform: translate3d(1.6%, 0, 0); } }
+@keyframes breathe { from { transform: translateY(0); } to { transform: translateY(0.9%); } }
+@keyframes float { from { transform: translateY(-7%) rotate(-3deg); } to { transform: translateY(9%) rotate(4deg); } }
+@keyframes lap { from { transform: translate3d(-1.5%, 0, 0) scaleY(0.94); } to { transform: translate3d(1.5%, 0, 0) scaleY(1.07); } }
+@keyframes cue { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+@media (max-width: 959px) and (min-width: 760px) and (orientation: landscape) {
+  .l-head { right: -4vw; height: 58%; }
+  .l-foam { right: calc(-4vw - 8vh); width: 64vh; }
+  .l-temple { left: 14%; width: 28vw; }
+  .l-wreath { right: auto; left: 54%; top: 36%; }
+  .l-ship { --ship: 14vw; right: auto; left: 40%; }
+  .hero-name { font-size: 14.2vw; }
+}
+
+/* phones and upright tablets: their own composition. Name, then the colossus, then the words on calm water.
+   Keep this query in step with TALL in Hero.jsx. */
+@media (max-width: 759px), (max-width: 1100px) and (orientation: portrait) {
+  .hero { height: 220vh; }
+  .hero-pin { --horizon: 55%; min-height: 38rem; }
+  .hero-masthead { top: 5.4rem; }
+  .hero-name { font-size: 13.6vw; line-height: 0.98; }
+  .l-head { right: auto; left: 50%; translate: -46% 0; bottom: auto; top: 19%; height: 47%; }
+  .l-foam { right: auto; left: 50%; translate: -50% 0; bottom: auto; top: 60%; width: 108%; }
+  .l-temple { left: -3%; width: 33vw; }
+  .l-ship { --ship: 17vw; right: auto; left: 3%; top: calc(var(--horizon) + 5.5vh - var(--ship) * 0.588); }
+  .l-drum { right: 5%; top: 27%; width: 13vw; }
+  .l-wreath { right: auto; left: 5%; top: 33%; width: 16vw; }
+  .l-cloud-left { width: 90vw; left: -52vw; top: 30%; }
+  .l-cloud-right { width: 90vw; right: -58vw; top: 16%; }
+  .hero-scrim { inset: 52% 0 0 0; background: linear-gradient(rgba(7, 24, 36, 0), rgba(7, 24, 36, 0.82) 42%, rgba(7, 24, 36, 0.94)); }
+  .hero-copy { bottom: 1.5rem; }
+  .hero-headline { font-size: clamp(1.6rem, 7.4vw, 2.1rem); }
+  .hero-intro { font-size: 0.82rem; margin-top: 0.6rem; }
+  .hero-actions { margin-top: 1rem; gap: 0.55rem; }
+  .hero-actions .btn { flex: 1 1 9rem; padding-inline: 0.8rem; min-height: 2.9rem; }
+  .hero-cue { display: none; }
+  .hero-wall { top: 5.6rem; translate: none; width: auto; right: var(--gutter); text-align: center; }
+  .hero-wall-title { font-size: 10.5vw; }
+  .hero-wall-text { margin: 0.7rem auto 0; font-size: 1.35rem; }
+}
+/* short phones: the words start higher up, so the ship sails nearer the horizon to stay clear of them */
+@media (max-width: 759px) and (max-height: 720px) {
+  .l-ship { top: calc(var(--horizon) + 2vh - var(--ship) * 0.588); }
+}
+
+@media (min-width: 640px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero-headline { font-size: 2.4rem; }
+  .hero-intro { font-size: 1rem; }
+  .hero-actions .btn { flex: 0 0 auto; padding-inline: 1.6rem; }
+  .hero-copy { bottom: 3rem; }
+}
+
+@media (max-height: 640px) and (min-width: 760px) and (orientation: landscape) {
+  .hero-intro { display: none; }
+}

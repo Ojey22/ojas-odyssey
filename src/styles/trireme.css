@@ -1,0 +1,22 @@
+/* ship.webp is 640 x 454; the water meets the hull 376px down */
+.trireme { position: relative; display: block; width: 100%; aspect-ratio: 640 / 376; }
+.trireme img { display: block; width: 100%; height: auto; max-width: none; }
+
+/* the shade a hull casts on the water right under it */
+.trireme::before { content: ""; position: absolute; left: 6%; right: 6%; top: 100%; height: 16%; translate: 0 -30%;
+  background: radial-gradient(closest-side, rgba(24, 10, 32, 0.7), rgba(24, 10, 32, 0.35) 60%, transparent); }
+
+/* cut only at the waterline; the mast and stern are free to pitch above */
+.trireme-hull { position: absolute; inset: 0; clip-path: inset(-20% -10% 0 -10%); }
+.trireme-hull img { transform-origin: 50% 82.8%; animation: pitch 5s ease-in-out infinite alternate paused; }
+
+.trireme-reflection { position: absolute; left: 0; right: 0; top: 100%; height: 48%; overflow: hidden; opacity: 0.68;
+  -webkit-mask-image: repeating-linear-gradient(#000 0 2px, rgba(0, 0, 0, 0.25) 2px 5px); mask-image: repeating-linear-gradient(#000 0 2px, rgba(0, 0, 0, 0.25) 2px 5px); }
+.trireme-reflection img { margin-top: -58.75%; transform-origin: 50% 82.8%; transform: scaleY(-0.6); filter: blur(1px); }
+
+.trireme-foam { position: absolute; left: 2%; right: 2%; bottom: 0; height: 7%; translate: 0 50%;
+  background: radial-gradient(closest-side, rgba(255, 232, 190, 0.75), rgba(255, 232, 190, 0.28) 60%, transparent); }
+
+[data-live] .trireme-hull img { animation-play-state: running; }
+/* rocks about the waterline, only ever settling deeper, so no gap can open under the hull */
+@keyframes pitch { from { transform: translateY(0) rotate(-0.9deg); } to { transform: translateY(1.6%) rotate(0.9deg); } }

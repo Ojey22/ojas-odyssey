@@ -1,0 +1,51 @@
+.voyage { --focus: var(--gold); position: relative; background: var(--teal-deep); color: var(--ivory); }
+.voyage-pin { padding-block: var(--section-space) 2rem; }
+.voyage.is-pinned { height: 280vh; }
+.voyage.is-pinned .voyage-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: clamp(0.6rem, 2vh, 1.4rem); padding-block: 5.8rem 1rem; overflow: hidden; }
+.voyage.is-pinned .voyage-head { padding-bottom: 0.5rem; }
+.voyage-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; flex: none; }
+.voyage-head .display { font-size: clamp(2.6rem, min(6vw, 9vh), 6rem); }
+.voyage-head p { font-family: var(--font-editorial); font-style: italic; font-size: var(--text-lg); color: var(--gold); }
+
+.voyage-chart { margin-top: 2rem; aspect-ratio: 4 / 3; overflow: hidden; border: var(--rule-gold); outline: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); outline-offset: 7px; background: radial-gradient(120% 100% at 40% 30%, #205e62, #123a46); }
+.voyage.is-pinned .voyage-chart { flex: 1 1 0; min-height: 12rem; margin-top: 0; aspect-ratio: auto; }
+.chart { width: 100%; height: 100%; }
+.chart-lines line { stroke: var(--ivory); stroke-opacity: 0.09; }
+.chart-rose { fill: none; stroke: var(--gold); stroke-width: 1.2; }
+.chart-rose path { fill: rgba(212, 166, 83, 0.35); }
+.chart-rose text { fill: var(--gold); stroke: none; font-family: var(--font-inscription); font-size: 18px; text-anchor: middle; }
+.chart-route-faint { fill: none; stroke: var(--ivory); stroke-opacity: 0.45; stroke-width: 2.5; stroke-dasharray: 3 11; stroke-linecap: round; }
+.chart-route { fill: none; stroke: var(--gold); stroke-width: 4.5; stroke-linecap: round; }
+.chart-pin { fill: var(--teal-deep); stroke: var(--ivory); stroke-width: 2.5; }
+.chart-dot { fill: var(--ivory); }
+.chart-ripple { fill: none; stroke: var(--gold); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.chart-stop text { fill: var(--ivory); font-family: var(--font-inscription); font-size: 27px; text-anchor: middle; paint-order: stroke; stroke: #123a46; stroke-width: 7px; stroke-linejoin: round; }
+.chart-stop.is-reached .chart-pin { fill: var(--vermilion); stroke: var(--gold); }
+.chart-stop.is-here .chart-ripple { animation: ripple 1.5s var(--ease) 2; }
+@keyframes ripple { from { opacity: 1; transform: scale(0.7); } to { opacity: 0; transform: scale(3.2); } }
+
+.voyage-log { display: grid; gap: 1.6rem; margin-top: 2.5rem; flex: none; }
+.voyage.is-pinned .voyage-log { margin-top: 0.4rem; }
+.voyage-log li { position: relative; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--ivory) 28%, transparent); }
+.voyage-log li::before { content: ""; position: absolute; left: 0; top: -1px; height: 3px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform var(--slow) var(--ease); }
+.voyage-log li.is-here::before { transform: scaleX(1); }
+.voyage-when { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--text-sm); font-weight: 600; color: var(--gold); }
+.voyage-when span { font-weight: 400; color: var(--marble); }
+.voyage-when b { font-weight: 600; }
+.voyage-log h3 { margin-top: 0.3rem; font-family: var(--font-editorial); font-weight: 600; font-size: var(--text-lg); line-height: 1.15; }
+.voyage-org { margin-top: 0.15rem; font-size: var(--text-sm); color: var(--marble); }
+.voyage-text { margin-top: 0.5rem; font-size: var(--text-sm); line-height: 1.55; }
+.voyage-credit { margin-top: 1.5rem; font-size: var(--text-xs); color: var(--marble); flex: none; }
+.voyage.is-pinned .voyage-credit { margin-top: 0; }
+
+@media (min-width: 760px) {
+  .voyage-log { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 3rem); }
+  .voyage-chart { aspect-ratio: 21 / 9; }
+}
+@media (max-width: 759px) {
+  .chart-stop text { font-size: 44px; }
+  .chart-stop:not(.is-here) text { opacity: 0; }
+}
+@media (min-width: 960px) and (max-height: 780px) {
+  .voyage.is-pinned .voyage-text { font-size: 0.8rem; line-height: 1.45; }
+}

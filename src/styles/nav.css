@@ -1,0 +1,24 @@
+.nav { --focus: var(--gold); position: fixed; inset: 0 0 auto; z-index: 40; color: var(--ivory); }
+.nav-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4.2rem; padding-inline: var(--gutter);
+  background: color-mix(in srgb, var(--midnight) 96%, transparent); transition: background var(--medium) var(--ease); }
+.nav.is-over-hero .nav-bar { background: linear-gradient(rgba(8, 26, 38, 0.55), rgba(8, 26, 38, 0)); }
+.nav.is-open .nav-bar { background: var(--midnight); }
+.nav-mark { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-inscription); font-size: 1.05rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: opacity var(--medium) var(--ease); }
+.nav-links { display: none; align-items: center; gap: clamp(1rem, 2.2vw, 2.4rem); }
+.nav-links a { position: relative; padding: 0.4rem 0; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform var(--medium) var(--ease); }
+.nav-links a:hover::after, .nav-links a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+.nav-links .nav-resume { padding: 0.45rem 0.9rem; border: var(--rule-gold); }
+.nav-toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.2rem; background: none; border: 0; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.nav-progress { position: absolute; left: 0; right: 0; top: 4.2rem; height: 2px; background: var(--gold); transform-origin: left; z-index: 3; }
+.nav.is-over-hero .nav-progress { opacity: 0; }
+.nav-panel { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; padding: 5rem var(--gutter) 2rem; overflow-y: auto; background: var(--midnight); }
+.nav-panel a { font-family: var(--font-editorial); font-size: clamp(2.1rem, 9vw, 3.2rem); line-height: 1.35; text-decoration: none; border-bottom: var(--rule); }
+.nav-panel a[aria-current] { color: var(--gold); }
+
+@media (min-width: 960px) {
+  .nav-links { display: flex; }
+  .nav-toggle, .nav-panel { display: none; }
+  .nav.is-over-hero .nav-mark { opacity: 0; pointer-events: none; }
+  .nav.is-over-hero .nav-mark:focus-visible { opacity: 1; }
+}

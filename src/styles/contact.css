@@ -1,0 +1,46 @@
+.contact { --focus: var(--gold); position: relative; background: var(--tyrian-deep); color: var(--ivory); }
+.harbour { position: relative; height: 112vh; min-height: 38rem; overflow: clip; }
+.harbour-stage { position: absolute; inset: 0; container-type: size; }
+/* The painting covers the stage like object-fit: cover, but as a real box, so the ship can be placed
+   on the painted water and stays there at every screen shape. */
+.harbour-painting { --w: max(100cqw, 100cqh * 1900 / 1209); position: absolute; width: var(--w); height: calc(var(--w) * 1209 / 1900); left: calc((100cqw - var(--w)) * 0.66); top: calc((100cqh - var(--w) * 1209 / 1900) * 0.5); }
+.harbour-sky { width: 100%; height: 100%; max-width: none; }
+.harbour-ship { position: absolute; width: clamp(8rem, 18vw, 17rem); translate: -50% -100%; transform-origin: 50% 100%; }
+.harbour-ship .trireme img { filter: brightness(0.62) sepia(0.4) saturate(1.3); }
+.harbour::after { content: ""; position: absolute; inset: auto 0 0; height: 24%; background: linear-gradient(transparent, var(--tyrian-deep)); pointer-events: none; }
+.harbour::before { content: ""; position: absolute; z-index: 1; inset: 0 0 45%; background: linear-gradient(rgba(27, 20, 40, 0.75), transparent); pointer-events: none; }
+.harbour-title { position: absolute; z-index: 2; left: 0; right: 0; top: clamp(6rem, 14vh, 10rem); text-align: center; }
+.harbour-title .display { max-width: 12ch; margin-inline: auto; font-size: clamp(3rem, 9vw, 8.6rem); text-shadow: 0 4px 40px rgba(20, 10, 30, 0.6); }
+.harbour-title p { margin-top: 1.2rem; font-family: var(--font-editorial); font-style: italic; font-size: var(--text-lg); text-shadow: 0 1px 14px rgba(20, 10, 30, 0.9); }
+
+.contact-body { position: relative; margin-top: -4vh; }
+.contact-grid { display: grid; gap: 3rem; align-items: start; }
+.channels li { display: grid; grid-template-columns: 2rem minmax(5.5rem, auto) 1fr; align-items: center; gap: 0.8rem; min-height: 4.4rem; border-bottom: var(--rule); }
+.channels li svg { color: var(--gold); }
+.channel-name { font-family: var(--font-editorial); font-size: var(--text-lg); }
+.channels li > :last-child { justify-self: end; text-align: right; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.channels a { padding-block: 0.6rem; text-underline-offset: 0.3em; text-decoration-color: var(--gold); }
+.channels a:hover { color: var(--gold); }
+
+.letter { --focus: var(--terracotta); display: grid; gap: 1.1rem; padding: clamp(1.4rem, 3.5vw, 2.6rem); background: var(--limestone); color: var(--ink); box-shadow: var(--shadow-art); outline: 1px solid var(--gold); outline-offset: -10px; }
+.field { display: grid; gap: 0.2rem; }
+.field label { font-family: var(--font-editorial); font-style: italic; font-size: var(--text-lg); color: var(--midnight); }
+.field input, .field textarea { width: 100%; padding: 0.55rem 0.1rem; border: 0; border-bottom: 1px solid var(--bronze); border-radius: 0; background: transparent; font-size: 1rem; }
+.field textarea { resize: vertical; min-height: 6.5rem; }
+.field input:focus-visible, .field textarea:focus-visible { outline-offset: 2px; }
+.field [aria-invalid] { border-bottom: 2px solid #a52f16; }
+.field-error { font-size: var(--text-sm); color: #a52f16; }
+.letter-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.5rem; }
+.letter-status { font-size: var(--text-sm); min-height: 1.4em; }
+
+.footer { padding-block: var(--section-space) 1.5rem; text-align: center; }
+.footer-closing { max-width: 24ch; margin-inline: auto; font-family: var(--font-editorial); font-size: var(--text-xl); line-height: 1.15; text-wrap: balance; }
+.footer-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.4rem; border-top: var(--rule-gold); font-size: var(--text-sm); }
+.footer-name { width: 100%; height: auto; margin-top: 1.5rem; overflow: visible; user-select: none; }
+.footer-name text { font-family: var(--font-inscription); font-size: 232px; fill: none; stroke: color-mix(in srgb, var(--gold) 55%, transparent); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+@media (min-width: 960px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(3rem, 7vw, 7rem); }
+}
+@media (max-width: 639px) {
+  .harbour { height: 92vh; }
+}

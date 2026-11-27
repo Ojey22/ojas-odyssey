@@ -1,0 +1,49 @@
+.craft { --focus: var(--gold); position: relative; padding-block: var(--section-space); background: var(--midnight); color: var(--ivory); overflow: clip; }
+.craft-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.craft-sub { margin-top: 0.7rem; font-family: var(--font-editorial); font-style: italic; font-size: var(--text-xl); color: var(--gold); line-height: 1.2; }
+.craft-helmet { width: clamp(5.5rem, 12vw, 11rem); height: auto; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.45)); animation: float 9s ease-in-out infinite alternate paused; }
+[data-live] .craft-helmet { animation-play-state: running; }
+
+.craft-grid { display: grid; gap: 3rem; margin-top: 3rem; }
+.craft-machine { width: min(100%, 40rem, 84vh); margin-inline: auto; }
+.mechanism { width: 100%; height: auto; user-select: none; border-radius: 50%; box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4); }
+.mech-teeth { fill: none; stroke: var(--bronze); stroke-width: 2; }
+.mech-tick { stroke: var(--bronze); stroke-width: 1; }
+.mech-ring { cursor: pointer; }
+.mech-band { fill: none; stroke: #17384a; transition: stroke var(--medium) ease; }
+.mech-cogs { fill: none; stroke: var(--bronze); stroke-width: 4; }
+.mech-word { transition: transform var(--slow) var(--ease), opacity var(--medium) ease; opacity: 0.66; }
+.mech-word text { fill: var(--ivory); font-family: var(--font-ui); font-size: 14.5px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.mech-ring.is-chosen .mech-band { stroke: var(--gold); }
+.mech-ring.is-chosen .mech-word { opacity: 1; }
+.mech-ring.is-chosen .mech-word text { fill: var(--obsidian); }
+.mech-ring.is-chosen .mech-cogs { stroke: var(--gold); }
+.mech-hub { fill: var(--midnight); stroke: var(--bronze); stroke-width: 2; }
+.mech-spoke { stroke: var(--bronze); stroke-width: 5; }
+.mech-core { fill: var(--terracotta-deep); stroke: var(--gold); stroke-width: 2.5; }
+.mech-core-name { fill: var(--ivory); font-family: var(--font-inscription); font-size: 21px; text-anchor: middle; }
+.mech-core-count { fill: var(--marble); font-family: var(--font-ui); font-size: 12px; text-anchor: middle; }
+.craft-note { margin-top: 1rem; text-align: center; font-size: var(--text-xs); color: var(--marble); }
+
+.craft-index > li { position: relative; padding: 1.35rem 0 1.4rem 1.3rem; border-bottom: var(--rule); }
+.craft-index > li::before { content: ""; position: absolute; left: 0; top: 1.35rem; bottom: 1.4rem; width: 3px; background: var(--gold); transform: scaleY(0); transition: transform var(--medium) var(--ease); }
+.craft-index > li.is-chosen::before { transform: scaleY(1); }
+.craft-index h3 { font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 600; line-height: 1.2; }
+.craft-index button { width: 100%; min-height: 2.75rem; margin-block: -0.5rem; padding: 0.5rem 0; border: 0; background: none; text-align: left; transition: color var(--fast) ease; }
+.craft-index .is-chosen button { color: var(--gold); }
+.craft-index ul { display: flex; flex-wrap: wrap; gap: 0.5rem 0.55rem; margin-top: 0.8rem; }
+.craft-index ul li { padding: 0.28rem 0.75rem; border: var(--rule); border-radius: 2px; font-size: var(--text-sm); transition: border-color var(--medium) ease, background var(--medium) ease; }
+.craft-index .is-chosen ul li { border-color: var(--gold); background: rgba(212, 166, 83, 0.12); }
+
+/* phone: only the chosen ring is lettered, large enough to read; the full list follows underneath */
+@media (max-width: 639px) {
+  .mech-ring:not(.is-chosen) .mech-word { opacity: 0; }
+  .mech-word text { font-size: 21px; }
+  .mech-core-name { font-size: 25px; }
+  .mech-core-count { font-size: 18px; }
+  .craft-machine { width: 100%; }
+}
+
+@media (min-width: 960px) {
+  .craft-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(3rem, 6vw, 6rem); }
+}

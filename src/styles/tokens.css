@@ -1,0 +1,56 @@
+/* Design tokens. Change the system here, not in the section files.
+   Breakpoints (media queries cannot read variables): phone < 640px, tablet < 960px, desktop >= 960px. */
+:root {
+  /* colour: primary */
+  --midnight: #112f40;
+  --lapis: #315d83;
+  --terracotta: #b95738;
+  --gold: #d4a653;
+  --ivory: #f0e4c9;
+  --obsidian: #1c2025;
+  /* colour: secondary */
+  --tyrian: #56384f;
+  --teal: #3d8586;
+  --olive: #65734f;
+  --bronze: #92653c;
+  --marble: #d8c7a7;
+  --vermilion: #cc5238;
+  /* derived, tuned for text contrast */
+  --terracotta-deep: #8c3f29;
+  --teal-deep: #174749;
+  --lapis-deep: #17304c;
+  --tyrian-deep: #2d1d2b;
+  --limestone: #f6eedb;
+  --ink: #1c2025;
+  --ink-soft: #4c4a46;
+
+  /* type */
+  --font-inscription: "Marcellus", "Cardo", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", "Cardo", "EB Garamond", Garamond, Georgia, serif;
+  --font-ui: "DM Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.3rem, 1.1rem + 0.8vw, 1.8rem);
+  --text-xl: clamp(1.9rem, 1.4rem + 2vw, 3.2rem);
+  --text-display: clamp(2.8rem, 1.4rem + 6vw, 7.5rem);
+
+  /* space and layout */
+  --gutter: clamp(1.15rem, 4vw, 4.5rem);
+  --section-space: clamp(5rem, 11vh, 9rem);
+  --measure: 34rem;
+  --max: 90rem;
+
+  /* borders and shadow */
+  --rule: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  --rule-gold: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  --arch: 999px 999px 3px 3px;
+  --shadow-art: 0 40px 80px -40px rgba(8, 18, 28, 0.65), 0 12px 28px -18px rgba(8, 18, 28, 0.5);
+
+  /* motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 0.35s;
+  --medium: 0.7s;
+  --slow: 1.4s;
+}
