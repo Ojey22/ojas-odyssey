@@ -43,7 +43,12 @@ export const skills = [
 //   image : screenshot path, e.g. "/projects/app.webp" (replaces the painting)
 //   art   : the painting shown while there is no screenshot
 export const projects = [
-  { id: "one", ordinal: "First labour", title: "", summary: "", problem: "", role: "", stack: [], github: "", live: "", image: "",
+  { id: "afterlight", ordinal: "First labour", title: "AFTERLIGHT", summary: "An immersive cinematic journey through procedurally generated cosmic environments, where volumetric nebulae evolve in response to an original soundtrack.", problem: "Creating a visually rich, interactive space experience that runs directly in the browser while maintaining smooth performance across different hardware.", role: "Creative direction and development, including procedural graphics, custom shaders, WebGL rendering, audio-reactive visuals, cinematic camera choreography and performance optimization.", stack: ["JavaScript",
+      "WebGL 2",
+      "GLSL",
+      "Web Audio API",
+      "HTML",
+      "CSS"], github: "https://github.com/Ojey22/Afterlight", live: "https://afterlight-cinematic.vercel.app/", image: "",
     art: "/art/labours/apples.webp", artAlt: "Painting of three golden apples hanging from an olive-leaved branch above a sunset sea", tone: "terracotta" },
   { id: "two", ordinal: "Second labour", title: "", summary: "", problem: "", role: "", stack: [], github: "", live: "", image: "",
     art: "/art/labours/hydra.webp", artAlt: "Painting of a five-headed bronze hydra rising from a teal sea", tone: "teal" },
